@@ -1,4 +1,4 @@
-Golang Backend for File Manager
+Backend for SVAR File Manager
 ==================
 
 ### How to build
@@ -12,25 +12,25 @@ go build
 
 Normal start
 ```shell script
-./filemanager-go path-to-web-root
+./filemanager-backend-go path-to-web-root
 ```
 
 Readonly mode
 
 ```shell script
-./filemanager-go -readonly path-to-web-root
+./filemanager-backend-go -readonly path-to-web-root
 ```
 
 Set upload limit
 
 ```shell script
-./filemanager-go -limit 50000000
+./filemanager-backend-go -limit 50000000
 ```
 
 Use external preview generator
 
 ```shell script
-./filemanager-go -preview http://localhost:3201/preview path-to-web-root
+./filemanager-backend-go -preview http://localhost:3201/preview path-to-web-root
 ```
 
 ### Other ways of configuration
@@ -49,6 +49,6 @@ preview: ""
 - env vars
 
 ```shell script
-APP_ROOT=/files APP_UPLOADLIMIT=300000 filemanager-go
+APP_ROOT=/files APP_UPLOADLIMIT=300000 filemanager-backend-go
 ```
 
