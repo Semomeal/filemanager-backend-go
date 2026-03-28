@@ -5,16 +5,16 @@
 - `files`: 포팅 및 실동작 검증 완료
 - `meta`: 포팅 및 실동작 검증 완료
 - `preview`: 로컬 썸네일/아이콘 fallback 기준 포팅 및 검증 완료
+- `external preview integration`: 실동작 검증 완료
 - `direct`: 포팅 및 실동작 검증 완료
 - `.env` configuration: 적용 완료
+- integration tests: 추가 완료
 
 ## Still pending
 
-- external preview service 실전 연동 검증
 - `config.yml` 기반 설정 로딩
 - readonly 정책 강제 적용
 - 운영용 예외 처리/validation 정리
-- 테스트 코드 추가
 
 ## Proposed modules
 
