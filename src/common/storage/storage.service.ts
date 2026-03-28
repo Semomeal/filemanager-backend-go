@@ -171,6 +171,7 @@ export class StorageService {
   }
 
   private getRootPath(): string {
+    // Allow the root to be swapped centrally without rewiring every consumer.
     const configuredRoot = this.configService.getRoot();
     return path.resolve(configuredRoot || process.cwd());
   }
@@ -192,6 +193,7 @@ export class StorageService {
     const relativePath = normalizedId === '/' ? '.' : `.${normalizedId}`;
     const absolutePath = path.resolve(rootPath, relativePath);
 
+    // Every resolved path must stay inside the configured root.
     if (absolutePath !== rootPath && !absolutePath.startsWith(`${rootPath}${path.sep}`)) {
       throw new BadRequestException(`Path escapes root: ${id}`);
     }
@@ -227,6 +229,7 @@ export class StorageService {
     const matches: FileEntry[] = [];
     const query = search.toLowerCase();
 
+    // Search walks child folders recursively so the API matches the Go behavior.
     const walk = async (currentPath: string): Promise<void> => {
       const entries = await readdir(currentPath, { withFileTypes: true });
 
@@ -254,6 +257,7 @@ export class StorageService {
 
   private async buildEntry(absolutePath: string, itemStats: Stats): Promise<FileEntry> {
     const isDirectory = itemStats.isDirectory();
+    // Normalize filesystem metadata into the response shape expected by the API.
     const entry: FileEntry = {
       id: this.toId(absolutePath),
       name: path.basename(absolutePath),
@@ -308,6 +312,7 @@ export class StorageService {
   }
 
   private async ensureUniquePath(directoryPath: string, fileName: string): Promise<string> {
+    // Keep the Go server behavior of avoiding collisions by suffixing "(n)".
     const parsed = path.parse(fileName);
     let candidate = path.join(directoryPath, fileName);
     let index = 1;
