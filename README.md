@@ -7,6 +7,7 @@ SVAR File Manager 백엔드
 - NestJS 마이그레이션 현황: [`docs/nest-migration-structure.md`](./docs/nest-migration-structure.md)
 - NestJS 실행 방법: [`docs/nest-runbook.md`](./docs/nest-runbook.md)
 - NestJS API 예시 모음: [`docs/nest-api-reference.md`](./docs/nest-api-reference.md)
+- NestJS 남은 작업 정리: [`docs/nest-pending-items.md`](./docs/nest-pending-items.md)
 
 ### 빌드 방법
 
