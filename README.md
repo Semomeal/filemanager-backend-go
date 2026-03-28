@@ -1,41 +1,47 @@
-Backend for SVAR File Manager
+SVAR File Manager 백엔드
 ==================
 
-### How to build
+현재 저장소에는 기존 Go 백엔드와, NestJS 기반 마이그레이션 작업이 함께 들어 있습니다.
 
-```shell script
+- 기존 Go 실행 기준 문서: 아래 내용 참고
+- NestJS 마이그레이션 현황: [`docs/nest-migration-structure.md`](./docs/nest-migration-structure.md)
+- NestJS 실행 방법: [`docs/nest-runbook.md`](./docs/nest-runbook.md)
+
+### 빌드 방법
+
+```sh
 go build
 ```
 
+### 실행 방법
 
-### How to start
+일반 실행
 
-Normal start
-```shell script
+```sh
 ./filemanager-backend-go path-to-web-root
 ```
 
-Readonly mode
+읽기 전용 모드
 
-```shell script
+```sh
 ./filemanager-backend-go -readonly path-to-web-root
 ```
 
-Set upload limit
+업로드 용량 제한 설정
 
-```shell script
+```sh
 ./filemanager-backend-go -limit 50000000
 ```
 
-Use external preview generator
+외부 미리보기 생성기 사용
 
-```shell script
+```sh
 ./filemanager-backend-go -preview http://localhost:3201/preview path-to-web-root
 ```
 
-### Other ways of configuration
+### 다른 설정 방법
 
-- config.yml in the app's folder
+- 애플리케이션 폴더의 `config.yml` 사용
 
 ```yaml
 uploadlimit: 10000000
@@ -46,9 +52,8 @@ readonly: false
 preview: ""
 ```
 
-- env vars
+- 환경 변수 사용
 
-```shell script
+```sh
 APP_ROOT=/files APP_UPLOADLIMIT=300000 filemanager-backend-go
 ```
-
