@@ -17,13 +17,13 @@ export class FilesController {
   constructor(private readonly filesService: FilesService) {}
 
   @ApiOperation({
-    summary: 'List root directory items',
-    description: 'Returns the visible files and folders from the configured root directory.',
+    summary: '루트 디렉토리 항목 조회',
+    description: '설정된 루트 디렉토리에서 보이는 파일과 폴더 목록을 반환합니다.',
   })
   @ApiQuery({
     name: 'text',
     required: false,
-    description: 'Optional search text. When provided, matching items are searched recursively.',
+    description: '선택 검색어입니다. 값이 있으면 일치하는 항목을 재귀적으로 검색합니다.',
   })
   @Get('files')
   listRoot(@Query('text') search?: string) {
@@ -31,18 +31,18 @@ export class FilesController {
   }
 
   @ApiOperation({
-    summary: 'List items in a nested directory',
-    description: 'Returns the visible files and folders for the requested path under the configured root.',
+    summary: '하위 디렉토리 항목 조회',
+    description: '설정된 루트 기준으로 요청한 경로 아래의 파일과 폴더 목록을 반환합니다.',
   })
   @ApiParam({
     name: 'path',
     required: false,
-    description: 'Directory path relative to the configured root.',
+    description: '설정된 루트 디렉토리 기준의 상대 경로입니다.',
   })
   @ApiQuery({
     name: 'text',
     required: false,
-    description: 'Optional recursive search text scoped to the requested path.',
+    description: '선택 검색어입니다. 요청한 경로 범위 안에서 재귀적으로 검색합니다.',
   })
   @Get(['files/:path', 'files/*'])
   list(@Param('path') path: string, @Req() req: Request, @Query('text') search?: string) {
@@ -56,13 +56,13 @@ export class FilesController {
   }
 
   @ApiOperation({
-    summary: 'Rename a single file or folder',
-    description: 'Renames a single item using the target path and a body with operation=rename.',
+    summary: '단일 파일 또는 폴더 이름 변경',
+    description: '대상 경로와 operation=rename 요청 본문을 이용해 파일 또는 폴더 이름을 변경합니다.',
   })
   @ApiParam({
     name: 'id',
     required: false,
-    description: 'File or folder path relative to the configured root.',
+    description: '설정된 루트 디렉토리 기준의 파일 또는 폴더 경로입니다.',
   })
   @ApiBody({ type: FileUpdateDto })
   @Put(['files/:id', 'files/*'])
@@ -71,8 +71,8 @@ export class FilesController {
   }
 
   @ApiOperation({
-    summary: 'Move or copy multiple items',
-    description: 'Performs move or copy operations for a list of item ids into a target directory.',
+    summary: '여러 항목 이동 또는 복사',
+    description: '여러 파일 또는 폴더를 대상 디렉토리로 이동하거나 복사합니다.',
   })
   @ApiBody({ type: FileUpdateDto })
   @Put('files')
@@ -81,13 +81,13 @@ export class FilesController {
   }
 
   @ApiOperation({
-    summary: 'Create a file or folder',
-    description: 'Creates a new file or folder inside the requested parent directory.',
+    summary: '파일 또는 폴더 생성',
+    description: '요청한 부모 디렉토리 안에 새 파일 또는 폴더를 생성합니다.',
   })
   @ApiParam({
     name: 'id',
     required: false,
-    description: 'Parent directory path relative to the configured root.',
+    description: '설정된 루트 디렉토리 기준의 부모 디렉토리 경로입니다.',
   })
   @ApiBody({ type: NewFileDto })
   @Post(['files/:id', 'files/*'])
@@ -96,8 +96,8 @@ export class FilesController {
   }
 
   @ApiOperation({
-    summary: 'Delete multiple items',
-    description: 'Removes one or more files or folders by id.',
+    summary: '여러 항목 삭제',
+    description: '하나 이상의 파일 또는 폴더를 id 기준으로 삭제합니다.',
   })
   @ApiBody({
     schema: {
@@ -118,18 +118,18 @@ export class FilesController {
   }
 
   @ApiOperation({
-    summary: 'Serve a file directly',
-    description: 'Returns the file as an inline response or download depending on the download query parameter.',
+    summary: '파일 직접 응답',
+    description: 'download 쿼리 유무에 따라 파일을 인라인 또는 다운로드 응답으로 반환합니다.',
   })
   @ApiQuery({
     name: 'id',
     required: true,
-    description: 'File path relative to the configured root.',
+    description: '설정된 루트 디렉토리 기준의 파일 경로입니다.',
   })
   @ApiQuery({
     name: 'download',
     required: false,
-    description: 'When present, forces Content-Disposition to attachment.',
+    description: '값이 있으면 Content-Disposition이 attachment로 설정됩니다.',
   })
   @Get('direct')
   async direct(
@@ -145,13 +145,13 @@ export class FilesController {
   }
 
   @ApiOperation({
-    summary: 'Upload a file',
-    description: 'Uploads a file into the requested directory. Optional name can include nested subdirectories.',
+    summary: '파일 업로드',
+    description: '요청한 디렉토리로 파일을 업로드합니다. name 값에는 중첩 하위 경로를 포함할 수 있습니다.',
   })
   @ApiQuery({
     name: 'id',
     required: false,
-    description: 'Target directory path relative to the configured root.',
+    description: '설정된 루트 디렉토리 기준의 대상 디렉토리 경로입니다.',
   })
   @Post('upload')
   @UseInterceptors(FileInterceptor('file'))
